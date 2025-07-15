@@ -58,14 +58,15 @@ class AbsensiController extends Controller
         $absenPath = public_path($photoPath);
         $scriptPath = base_path('python/face_match.py'); // Pastikan file ini ada di folder: project-root/python/
 
-        $command = "python " . escapeshellarg($scriptPath) . " " . escapeshellarg($acuanPath) . " " . escapeshellarg($absenPath) ;
+        // $command = "python " . escapeshellarg($scriptPath) . " " . escapeshellarg($acuanPath) . " " . escapeshellarg($absenPath) ;
+$command = "python " . escapeshellarg($scriptPath) . " " . escapeshellarg($acuanPath) . " " . escapeshellarg($absenPath) . " 2>&1";
 
         $output = [];
         exec($command, $output);
         $result = trim(end($output));
+        dd( $result);
         $result = $output[0];
 // Debug:
-// dd( $result);
 
         if ($result === 'no_face') {
             return back()->with('error', 'Wajah tidak terdeteksi.');

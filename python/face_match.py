@@ -5,15 +5,17 @@ import face_recognition
 import cv2
 
 def load_and_resize_image(image_path, max_width=500):
-    # Cek apakah file ada
     if not os.path.exists(image_path):
         print("file_not_found")
         sys.exit()
 
-    # Load gambar menggunakan OpenCV untuk resize
-    image = face_recognition.load_image_file(image_path)
+    image = cv2.imread(image_path)  # BGR
+    if image is None:
+        print("file_not_image")
+        sys.exit()
 
-    # Resize jika terlalu besar (biar cepat)
+    image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)  # Convert to RGB
+
     height, width = image.shape[:2]
     if width > max_width:
         scale = max_width / width
@@ -44,8 +46,6 @@ def compare_faces(img1_path, img2_path):
     match = face_recognition.compare_faces([enc1], enc2)[0]
 
     print("match" if match else "not_match")
-
-    # Debug waktu eksekusi
     print(f"[DEBUG] Execution time: {time.time() - start_time:.2f} seconds")
 
 if __name__ == "__main__":
