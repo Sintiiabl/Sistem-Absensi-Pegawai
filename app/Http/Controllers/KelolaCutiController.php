@@ -23,7 +23,7 @@ class KelolaCutiController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'keterangan' => 'required|string|max:255',
+            'keterangan' => 'nullable|string|max:255',
             'status' => 'required|string|max:255',
         ]);
 

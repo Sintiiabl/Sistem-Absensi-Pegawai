@@ -16,6 +16,7 @@ class FullCalenderController extends Controller
     {
         if ($request->ajax()) {
             $data = Cuti::where('jenis_cuti', '!=', 'lain-lain')
+                ->where('user_id', Auth::user()->id)   
                 ->whereDate('start', '>=', $request->start)
                 ->whereDate('end', '<=', $request->end)
                 ->get(['id', 'title', 'start', 'end', 'user_id', 'status'])
