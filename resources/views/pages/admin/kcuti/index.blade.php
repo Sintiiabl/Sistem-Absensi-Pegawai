@@ -367,9 +367,9 @@
                             <input type="text" name="id" value="{{ $d->id }}" hidden>
 
                             <div class="mb-3">
-                                <label for="keterangan{{ $d->id }}" class="form-label">Keterangan</label>
+                                <label for="keterangan{{ $d->id }}" class="form-label">Keterangan(Optional)</label>
                                 <textarea class="form-control" name="keterangan" id="keterangan{{ $d->id }}" rows="3"
-                                    required></textarea>
+                                    ></textarea>
                             </div>
 
                             <div class="mb-3">
